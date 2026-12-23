@@ -1,14 +1,38 @@
-
 import { useState } from "react";
 
 function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
   const [submitted, setSubmitted] = useState(false);
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+
+    setSubmitted(false);
+  }
 
   function handleSubmit(event) {
     event.preventDefault();
-    setSubmitted(true);
-  }
 
+    setSubmitted(true);
+
+    console.log(formData);
+
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+  }
   return (
     <div className="contact">
       <h1>Contact Us</h1>
@@ -19,28 +43,33 @@ function Contact() {
         <input
           type="text"
           id="name"
+          name="name"
           placeholder="Enter your name"
+          value={formData.name}
+          onChange={handleChange}
           required
         />
-
         <label htmlFor="email">Email Address</label>
         <input
           type="email"
           id="email"
+          name="email"
           placeholder="Enter your email"
+          value={formData.email}
+          onChange={handleChange}
           required
         />
-
         <label htmlFor="message">Your Message</label>
         <textarea
           id="message"
+          name="message"
           placeholder="Write your message"
           rows="5"
+          value={formData.message}
+          onChange={handleChange}
           required
         />
-
         <button type="submit">Send Message</button>
-
         {submitted && (
           <p className="success-message" role="status">
             Message submitted successfully!

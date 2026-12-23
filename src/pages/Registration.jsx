@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 function Registration() {
@@ -6,7 +5,7 @@ function Registration() {
     name: "",
     email: "",
     phone: "",
-    camp: ""
+    camp: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -16,9 +15,21 @@ function Registration() {
 
     setFormData({
       ...formData,
-      [name]: value
+      [name]: value,
     });
 
+    setSubmitted(false);
+  }
+
+  const [isOpen, setIsOpen] = useState(false);
+
+  function handleCampSelect(camp) {
+    setFormData({
+      ...formData,
+      camp: camp,
+    });
+
+    setIsOpen(false);
     setSubmitted(false);
   }
 
@@ -27,6 +38,13 @@ function Registration() {
 
     setSubmitted(true);
     console.log(formData);
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      camp: "",
+    });
   }
 
   return (
@@ -35,7 +53,6 @@ function Registration() {
       <p>Register for your preferred medical camp.</p>
 
       <form onSubmit={handleSubmit}>
-
         <label htmlFor="name">Full Name</label>
         <input
           id="name"
@@ -70,35 +87,43 @@ function Registration() {
         />
 
         <label htmlFor="camp">Select Medical Camp</label>
-        <select
-          id="camp"
-          name="camp"
-          value={formData.camp}
-          onChange={handleChange}
-          required
-        >
-          <option value="">Choose a camp</option>
-          <option value="General Health Checkup">
-            General Health Checkup
-          </option>
-          <option value="Eye Checkup Camp">
-            Eye Checkup Camp
-          </option>
-          <option value="Dental Checkup Camp">
-            Dental Checkup Camp
-          </option>
-        </select>
+        <div className="custom-select">
+          <button
+            type="button"
+            className="select-button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+          >
+            {formData.camp || "Choose a camp"}
+            <span>{formData.camp ? "" : "▼"}</span>
+          </button>
 
-        <button type="submit">
-          Submit Registration
-        </button>
+          {isOpen && (
+            <div className="select-options">
+              {[
+                "General Health Checkup",
+                "Eye Checkup Camp",
+                "Dental Checkup Camp",
+              ].map((camp) => (
+                <div
+                  key={camp}
+                  className="select-option"
+                  onClick={() => handleCampSelect(camp)}
+                >
+                  {camp}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <button type="submit">Submit Registration</button>
 
         {submitted && (
           <p className="success-message" role="status">
             Registration submitted successfully!
           </p>
         )}
-
       </form>
     </div>
   );

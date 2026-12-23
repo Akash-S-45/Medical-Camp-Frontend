@@ -4,26 +4,42 @@ function Home() {
   return (
     <div className="home">
       {/* Hero Section */}
+
       <section className="hero">
-        <h1>Medical Camp Registration Portal</h1>
+        <p className="hero-tagline">YOUR HEALTH, OUR PRIORITY</p>
+
+        <h1>
+          Quality Healthcare <br />
+          Within Your Reach
+        </h1>
 
         <p>
-          Your Health, Our Priority. Join our medical camps and take a step
-          towards a healthier life.
+          Discover nearby medical camps, connect with healthcare professionals,
+          and take the first step towards a healthier life.
         </p>
 
-        <Link to="/camp-details" className="hero-btn">
-          Explore Medical Camps
-        </Link>
+        <div className="hero-buttons">
+          <Link to="/camp-details" className="hero-btn">
+            Explore Camps
+          </Link>
+
+          <Link to="/registration" className="hero-btn secondary-btn">
+            Register Now
+          </Link>
+        </div>
       </section>
 
       {/* About Section */}
+
       <section className="about">
-        <h2>About Our Medical Camp</h2>
+        <p className="about-tagline">ABOUT US</p>
+
+        <h2>Making Healthcare Accessible to Everyone</h2>
 
         <p>
-          Our Medical Camp Registration Portal helps people explore upcoming
-          medical camps and register easily for healthcare services.
+          Our Medical Camp Registration Portal makes it easy to discover
+          upcoming medical camps and register for healthcare services. We aim to
+          connect communities with accessible healthcare opportunities.
         </p>
       </section>
 
