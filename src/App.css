@@ -13,7 +13,7 @@
 /* Hero Section */
 .hero {
   text-align: center;
-  padding: 100px 20px;
+  padding: 80px 20px;
   background-color: transparent;
 }
 
@@ -21,6 +21,7 @@
   font-size: 42px;
   color: #15956b;
   margin-bottom: 20px;
+  font-weight: 700;
 }
 
 .hero p {
@@ -28,6 +29,7 @@
   color: #444;
   line-height: 1.7;
   margin-bottom: 30px;
+  font-weight: 700;
 }
 
 /* Explore Button */
@@ -84,12 +86,13 @@
 
 .about {
   text-align: center;
-  max-width: 1000px;
+  max-width: 700px;
   margin: 40px auto;
-  padding: 45px 30px;
-  background-color: #e8f7f0;
+  padding: 45px;
+  background-color: whitesmoke;
   border-radius: 15px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  font-weight: 700;
 }
 
 
@@ -234,7 +237,7 @@
 
 .camp-details {
   text-align: center;
-  padding: 30px 20px;
+  padding: 40px 20px;
   background-color: #f5faf7;
   min-height: auto;
   background-image: url("/images/camp-bg.png");
@@ -254,7 +257,8 @@
 .camp-details p {
   color: #555;
   font-size: 18px;
-  margin-bottom: 25px;
+  margin-bottom: 26px;
+  font-weight:;
 }
 
 .camp-details a {
@@ -296,7 +300,6 @@
 
 .details-card:hover {
   transform: translateY(-10px) scale(1.02);
-  background-color: lightgray;
   box-shadow: 0 12px 30px rgba(21, 149, 107, 0.22);
 }
 
@@ -342,7 +345,7 @@
 
 .registration {
   text-align: center;
-  padding: 40px 20px;
+  padding: 44px 20px;
   background-image: url("/images/form-bg.png");
   background-size: cover;
   background-position: center;
@@ -457,6 +460,29 @@
   font-weight: 600;
 }
 
+.registration button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.loader {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .custom-select {
   position: relative;
   width: 100%;
@@ -516,7 +542,7 @@
 /* Contact Page */
 
 .contact {
-  padding: 40px 40px;
+  padding: 43px 20px;
   text-align: center;
   background-image: url("/images/form-bg.png");
 background-size: cover;

@@ -57,3 +57,27 @@ select {
 img {
   max-width: 100%;
 }
+
+
+/* Success Toast */
+.Toastify__toast--success {
+  background-color: #e8f7f0;
+  color: #10734f;
+  border-left: 5px solid #15956b;
+}
+
+/* Error Toast */
+.Toastify__toast--error {
+  background-color: #fff0f0;
+  color: #c62828;
+  border-left: 5px solid #dc3545;
+}
+
+/* Toast Design */
+.Toastify__toast {
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+

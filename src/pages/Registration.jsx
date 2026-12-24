@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { useState } from "react";
 
 function Registration() {
@@ -33,18 +34,37 @@ function Registration() {
     setSubmitted(false);
   }
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   function handleSubmit(event) {
     event.preventDefault();
 
-    setSubmitted(true);
-    console.log(formData);
+    if (
+      !formData.name.trim() ||
+      !formData.email.trim() ||
+      !formData.phone.trim() ||
+      !formData.camp
+    ) {
+      toast.error("Please fill all the fields!");
+      return;
+    }
 
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      camp: "",
-    });
+    setIsSubmitting(true);
+
+    setTimeout(() => {
+      toast.success("Registration successful!");
+
+      console.log(formData);
+
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        camp: "",
+      });
+
+      setIsSubmitting(false);
+    }, 1500);
   }
 
   return (
@@ -52,7 +72,7 @@ function Registration() {
       <h1>Medical Camp Registration</h1>
       <p>Register for your preferred medical camp.</p>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="name">Full Name</label>
         <input
           id="name"
@@ -117,7 +137,16 @@ function Registration() {
           )}
         </div>
 
-        <button type="submit">Submit Registration</button>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <span className="loader"></span>
+              Submitting...
+            </>
+          ) : (
+            "Submit"
+          )}
+        </button>
 
         {submitted && (
           <p className="success-message" role="status">

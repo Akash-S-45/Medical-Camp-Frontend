@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { useState } from "react";
 
 function Contact() {
@@ -23,7 +24,16 @@ function Contact() {
   function handleSubmit(event) {
     event.preventDefault();
 
-    setSubmitted(true);
+    if (
+      !formData.name.trim() ||
+      !formData.email.trim() ||
+      !formData.message.trim()
+    ) {
+      toast.error("Please fill all the fields!");
+      return;
+    }
+
+    toast.success("Message sent successfully!");
 
     console.log(formData);
 
@@ -33,12 +43,13 @@ function Contact() {
       message: "",
     });
   }
+
   return (
     <div className="contact">
       <h1>Contact Us</h1>
       <p>Have any questions? Get in touch with us.</p>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="name">Full Name</label>
         <input
           type="text"
