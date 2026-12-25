@@ -13,9 +13,19 @@
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
   color: #15956b;
+  font-size: x-large;
+}
+
+.logo img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -46,8 +56,14 @@
   }
 
   .logo {
-    font-size: 24px;
-  }
+  font-size: 26px;
+  gap: 5px;
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+}
 
   .nav-links {
     display: flex;

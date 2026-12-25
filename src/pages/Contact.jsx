@@ -21,8 +21,12 @@ function Contact() {
     setSubmitted(false);
   }
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   function handleSubmit(event) {
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     if (
       !formData.name.trim() ||
@@ -33,15 +37,21 @@ function Contact() {
       return;
     }
 
-    toast.success("Message sent successfully!");
+    setIsSubmitting(true);
 
-    console.log(formData);
+    setTimeout(() => {
+      toast.success("Message sent successfully!");
 
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
+      console.log(formData);
+
+      setFormData({
+        name: "",
+        email: "",
+        message: "",
+      });
+
+      setIsSubmitting(false);
+    }, 1500);
   }
 
   return (
@@ -80,7 +90,16 @@ function Contact() {
           onChange={handleChange}
           required
         />
-        <button type="submit">Send Message</button>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <span className="loader"></span>
+              Sending...
+            </>
+          ) : (
+            "Send Message"
+          )}
+        </button>
         {submitted && (
           <p className="success-message" role="status">
             Message submitted successfully!

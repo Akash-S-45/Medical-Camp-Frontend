@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import medicampIcon from "../assets/medicamp-icon.png";
 import "./Navbar.css";
 
 function Navbar() {
@@ -6,6 +7,7 @@ function Navbar() {
     <nav className="navbar">
 
       <div className="logo">
+        <img src={medicampIcon} alt="MediCamp Logo" />
         MediCamp
       </div>
 

@@ -254,11 +254,14 @@
   margin-bottom: 20px;
 }
 
+.camp-details blockquote{
+  font-weight: 700;
+}
+
 .camp-details p {
   color: #555;
   font-size: 18px;
   margin-bottom: 26px;
-  font-weight:;
 }
 
 .camp-details a {
@@ -379,6 +382,7 @@
 .registration label {
   display: block;
   margin-bottom: 8px;
+  text-align: left;
   color: #333;
   font-weight: 600;
 }
@@ -542,7 +546,7 @@
 /* Contact Page */
 
 .contact {
-  padding: 43px 20px;
+  padding: 44px 20px;
   text-align: center;
   background-image: url("/images/form-bg.png");
 background-size: cover;
@@ -578,7 +582,7 @@ background-attachment: scroll;
 
 .contact label {
   display: block;
-  font-size: 17px;
+  text-align: left;
   font-weight: 600;
   color: #333;
 }
@@ -628,8 +632,15 @@ background-attachment: scroll;
   transform: scale(0.96);
 }
 
+.contact button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
 
-
+.registration button:active:not(:disabled),
+.contact button:active:not(:disabled) {
+  transform: scale(0.97);
+}
 /* Mobile Responsive - Registration & Contact */
 
 @media (max-width: 768px) {

@@ -12,14 +12,14 @@ createRoot(document.getElementById("root")).render(
       <App />
       <ToastContainer
         position="top-center"
-        autoClose={1000}
+        autoClose={2000}
         theme="light"
         newestOnTop
         closeOnClick
         pauseOnHover
         draggable
-        limit={2}
+        limit={1}
       />
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );

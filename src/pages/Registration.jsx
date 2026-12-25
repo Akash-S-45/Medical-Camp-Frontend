@@ -39,6 +39,8 @@ function Registration() {
   function handleSubmit(event) {
     event.preventDefault();
 
+    if (isSubmitting) return;
+
     if (
       !formData.name.trim() ||
       !formData.email.trim() ||

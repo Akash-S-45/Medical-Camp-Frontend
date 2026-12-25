@@ -6,10 +6,10 @@ function CampDetails() {
       <div className="details-header">
         <p className="details-tagline">FIND THE RIGHT CARE FOR YOU</p>
         <h1>Upcoming Medical Camps</h1>
-        <p>
+        <blockquote>
           Explore our healthcare programs and register for a camp that suits
           your needs.
-        </p>
+        </blockquote>
       </div>
 
       <div className="details-container">
