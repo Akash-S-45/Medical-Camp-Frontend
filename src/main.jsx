@@ -18,7 +18,7 @@ createRoot(document.getElementById("root")).render(
         closeOnClick
         pauseOnHover
         draggable
-        limit={1}
+        limit={2}
       />
     </BrowserRouter>
   </StrictMode>
